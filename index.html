@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Vehicles — Evolution, Definition & Types</title>
+<style>
+  :root{
+    --bg:#0b1118; --panel:#121b25; --panel2:#17222e; --line:#243241;
+    --text:#e6edf3; --muted:#8b9bab; --accent:#2ee6a6; --accent2:#38bdf8;
+    --warn:#f59e0b; --bad:#ef4444; --ok:#22c55e; --fuel:#fb923c; --h2:#a78bfa;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  header{padding:60px 20px 40px;text-align:center;background:radial-gradient(ellipse at top,#123a33 0%,var(--bg) 70%)}
+  header h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.5px}
+  header h1 span{color:var(--accent)}
+  header p{color:var(--muted);max-width:700px;margin:12px auto 0;font-size:1.05rem}
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,17,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px}
+  nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.9rem}
+  nav a:hover,nav a.cur{color:var(--text);background:var(--panel2)}
+  main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+  section{margin:40px 0;scroll-margin-top:60px}
+  h2{font-size:1.65rem;margin-bottom:4px}
+  h2 small{display:block;font-size:.95rem;color:var(--muted);font-weight:400;margin-top:4px}
+  h3{font-size:1.1rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.g4{grid-template-columns:1fr}}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 15px;border-radius:10px;transition:all .15s}
+  button:hover{border-color:#3a4d61}
+  button.on{background:var(--accent);color:#04231a;border-color:var(--accent)}
+  .muted{color:var(--muted)}
+  .note{font-size:.82rem;color:var(--muted);margin-top:10px}
+
+  /* ===== Definition ===== */
+  .defbox{font-size:1.15rem;padding:22px;border-left:4px solid var(--accent);background:linear-gradient(90deg,#0f2a24,var(--panel));border-radius:var(--radius)}
+  .defbox b{color:var(--accent)}
+  .flip{perspective:900px;height:190px;cursor:pointer}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .flip.open .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .front{background:var(--panel)}
+  .front .ico{font-size:2.6rem}
+  .front .hint{font-size:.75rem;color:var(--muted);margin-top:6px}
+  .back{background:var(--panel2);transform:rotateY(180deg);font-size:.9rem;align-items:flex-start;text-align:left}
+  .back b{color:var(--accent);margin-bottom:4px}
+  .game{display:grid;grid-template-columns:1fr;gap:10px}
+  .gitem{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .gitem .e{font-size:1.8rem;text-align:center}
+  .gitem .opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .gitem .opts button{padding:6px 10px;font-size:.85rem}
+  .gitem .fb{grid-column:2/4;font-size:.86rem;color:var(--muted);display:none}
+  .gitem.done .fb{display:block}
+  .gitem button.right{background:#0f3d2f;border-color:var(--ok)}
+  .gitem button.wrong{background:#3d1212;border-color:var(--bad)}
+  @media(max-width:600px){.gitem{grid-template-columns:36px 1fr}.gitem .opts{grid-column:1/3;justify-content:flex-start}.gitem .fb{grid-column:1/3}}
+
+  /* ===== Timeline ===== */
+  .eras{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .tl-wrap{position:relative;overflow-x:auto;padding:30px 0 14px;scrollbar-width:thin}
+  .tl{position:relative;display:flex;gap:0;min-width:max-content;padding:0 30px}
+  .tl::before{content:"";position:absolute;left:0;right:0;top:46px;height:4px;background:linear-gradient(90deg,#64748b,#f59e0b 30%,#475569 45%,#38bdf8 60%,#2ee6a6 85%,#a78bfa)}
+  .ev{position:relative;width:110px;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity .25s}
+  .ev .yr{font-weight:700;font-size:.92rem;color:var(--muted);height:24px}
+  .ev .dot{width:22px;height:22px;border-radius:50%;background:var(--panel2);border:3px solid var(--c);margin-top:10px;z-index:1;transition:transform .2s,background .2s;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+  .ev .lbl{font-size:.78rem;text-align:center;color:var(--muted);margin-top:10px;padding:0 6px;line-height:1.3}
+  .ev:hover .dot{transform:scale(1.25)}
+  .ev.sel .dot{background:var(--c);transform:scale(1.4)}
+  .ev.sel .yr,.ev.sel .lbl{color:var(--text)}
+  .ev.dim{opacity:.18}
+  .detail{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;min-height:170px}
+  .detail .big{font-size:4.2rem;text-align:center}
+  .detail .era{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;margin-bottom:6px;border:1px solid}
+  .detail h3{font-size:1.35rem}
+  .detail .yr2{color:var(--accent);font-weight:800;font-size:1.1rem}
+  .detail .why{margin-top:8px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:600px){.detail{grid-template-columns:1fr}.detail .big{font-size:3rem}}
+  .tl-ctrl{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .progress{flex:1;height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;min-width:120px}
+  .progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .wave{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+  .wave div{background:var(--panel2);border-radius:10px;padding:10px;font-size:.82rem;border-top:3px solid}
+  .wave b{display:block;font-size:.9rem}
+  @media(max-width:800px){.wave{grid-template-columns:1fr 1fr}}
+
+  /* ===== Types ===== */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .tabs button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 14px;min-width:120px}
+  .tabs button b{font-size:1.05rem}
+  .tabs button span{font-size:.72rem;opacity:.8}
+  .typewrap{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  @media(max-width:960px){.typewrap{grid-template-columns:1fr}}
+  #diagram svg{width:100%;height:auto}
+  .nd rect{fill:var(--panel2);stroke:var(--line);stroke-width:2}
+  .nd text{fill:var(--text);font-size:14px;font-weight:600;text-anchor:middle}
+  .nd text.s{fill:var(--muted);font-size:10.5px;font-weight:400}
+  .nd{transition:opacity .35s}
+  .nd.off{opacity:.08}
+  .ed{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:3 14;transition:opacity .35s}
+  .edbase{fill:none;stroke:#223244;stroke-width:5;stroke-linecap:round;transition:opacity .35s}
+  .scen{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .scen button{font-size:.82rem;padding:6px 10px}
+  .scentext{margin-top:10px;padding:10px 12px;background:var(--panel2);border-radius:8px;border-left:3px solid var(--accent2);font-size:.9rem;min-height:44px}
+  .tinfo h3{font-size:1.4rem;color:var(--accent)}
+  .tinfo .full{color:var(--muted);margin-bottom:8px}
+  .meter{margin:10px 0}
+  .meter .row{display:flex;justify-content:space-between;font-size:.85rem}
+  .meter .bar{height:10px;background:#0b1118;border-radius:99px;overflow:hidden;margin-top:4px}
+  .meter .bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .5s}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .tag{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  .tag.y{border-color:var(--ok);color:var(--ok)}
+  .tag.n{border-color:#4b5563;color:var(--muted)}
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:.88rem}
+  .pc ul{padding-left:18px}
+  .pc h4{font-size:.85rem;margin-bottom:4px}
+  .pc .p h4{color:var(--ok)} .pc .c h4{color:var(--warn)}
+
+  /* spectrum */
+  .spectrum{position:relative;margin:20px 0 6px}
+  .spectrum .scale{height:16px;border-radius:99px;background:linear-gradient(90deg,#fb923c,#facc15 35%,#84cc16 60%,#2ee6a6)}
+  .spectrum .marks{display:grid;grid-template-columns:repeat(6,1fr);margin-top:8px;font-size:.8rem;text-align:center}
+  .spectrum .marks span{cursor:pointer;color:var(--muted);padding:4px}
+  .spectrum .marks span.on{color:var(--text);font-weight:700}
+  .spectrum .ptr{position:absolute;top:-8px;width:4px;height:32px;background:#fff;border-radius:2px;transition:left .4s;box-shadow:0 0 8px #fff8}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .tblwrap{overflow-x:auto}
+  th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  td:first-child,th:first-child{position:sticky;left:0;background:var(--panel)}
+  th{color:var(--muted);font-weight:600;cursor:pointer}
+  th:hover{color:var(--text)}
+  tr.hl td{background:#12302a}
+  .y{color:var(--ok)} .n{color:var(--muted)}
+
+  /* recommender */
+  .rq{margin:12px 0}
+  .rq p{margin-bottom:6px}
+  .rq .opts{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .result{padding:18px;border-radius:var(--radius);background:linear-gradient(135deg,#0f3d2f,var(--panel2));border:1px solid #1f7a5c}
+  .result .t{font-size:1.6rem;font-weight:800;color:var(--accent)}
+
+  /* quiz */
+  .q{margin-bottom:16px}
+  .q p{font-weight:600;margin-bottom:8px}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button.right{background:#0f3d2f;border-color:var(--ok)}
+  .q button.wrong{background:#3d1212;border-color:var(--bad)}
+  .q .fb{font-size:.88rem;color:var(--muted);margin-top:6px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Electric Vehicles: <span>Evolution, Definition &amp; Types</span></h1>
+  <p>Learn what an electric vehicle is, travel through nearly 200 years of EV history, and see how battery, hybrid, plug-in and hydrogen EVs move their wheels.</p>
+</header>
+
+<nav id="nav">
+  <a href="#definition">What is an EV?</a>
+  <a href="#evolution">Evolution</a>
+  <a href="#types">Types of EV</a>
+  <a href="#compare">Compare</a>
+  <a href="#suits">Which suits you?</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<!-- ================= DEFINITION ================= -->
+<section id="definition">
+  <h2>1. What is an Electric Vehicle?</h2>
+  <div class="defbox" style="margin-top:14px">
+    An <b>Electric Vehicle (EV)</b> is a vehicle that is driven, fully or partly, by one or more <b>electric motors</b>, using electrical energy stored in a <b>battery</b> or produced on board by a <b>fuel cell</b> or an engine-driven generator.
+  </div>
+  <p class="muted" style="margin-top:12px">In everyday use, "EV" usually means a <b>battery electric vehicle</b> that you plug in to charge and that has no petrol engine at all. In the wider sense, hybrids and hydrogen cars are electric vehicles too, because an electric motor helps turn the wheels.</p>
+
+  <h3 style="margin:24px 0 10px">The building blocks <span class="muted" style="font-weight:400;font-size:.9rem">(tap a card to flip it)</span></h3>
+  <div class="grid g4" id="flips"></div>
+
+  <h3 style="margin:28px 0 6px">Game: Is it an EV?</h3>
+  <p class="muted" style="margin-bottom:12px">Decide whether each vehicle is an EV, only partly electric, or not an EV at all.</p>
+  <div class="game" id="game"></div>
+  <p id="gscore" style="margin-top:10px;font-weight:600"></p>
+</section>
+
+<!-- ================= EVOLUTION ================= -->
+<section id="evolution">
+  <h2>2. Evolution of the EV<small>Electric cars are older than petrol cars. Click a point on the timeline, filter by era, or press ▶ Play for a guided tour.</small></h2>
+
+  <div class="eras" id="eras"></div>
+  <div class="card">
+    <div class="tl-wrap" id="tlwrap"><div class="tl" id="tl"></div></div>
+    <div class="tl-ctrl">
+      <button id="prev">◀ Prev</button>
+      <button id="play">▶ Play</button>
+      <button id="next">Next ▶</button>
+      <div class="progress"><i id="prog"></i></div>
+      <span class="muted" id="count" style="font-size:.85rem"></span>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="detail" id="detail"></div></div>
+
+  <h3 style="margin:24px 0 4px">The five waves of EV history</h3>
+  <div class="wave" id="waves"></div>
+</section>
+
+<!-- ================= TYPES ================= -->
+<section id="types">
+  <h2>3. Types of Electric Vehicle<small>Choose a type to see which parts it has and how energy flows to the wheels. Then try the driving situations below the diagram.</small></h2>
+
+  <div class="card" style="margin-top:14px">
+    <h3>How electric is it?</h3>
+    <p class="muted" style="font-size:.9rem">From a petrol car with a small electric helper, to a car that runs entirely on electricity.</p>
+    <div class="spectrum">
+      <div class="scale"></div>
+      <div class="ptr" id="ptr"></div>
+      <div class="marks" id="marks"></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="typewrap">
+    <div class="card" id="diagram">
+      <svg viewBox="0 0 760 350" id="dsvg" aria-label="Powertrain diagram"></svg>
+      <div class="scen" id="scen"></div>
+      <div class="scentext" id="scentext"></div>
+    </div>
+    <div class="card tinfo" id="tinfo"></div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare">
+  <h2>4. Side-by-side comparison<small>Click a column heading to sort. Click a row to open that type above.</small></h2>
+  <div class="card tblwrap" style="margin-top:14px">
+    <table id="tbl"></table>
+  </div>
+  <p class="note">Ranges and figures are typical values for passenger cars and vary by model.</p>
+</section>
+
+<!-- ================= RECOMMENDER ================= -->
+<section id="suits">
+  <h2>5. Which type of EV suits you?<small>Answer four questions for a suggestion.</small></h2>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <div class="rq"><p>How far do you drive on a typical day? <b id="kmv" style="color:var(--accent)"></b></p><input type="range" id="km" min="5" max="250" step="5" value="40"></div>
+      <div class="rq"><p>Can you charge at home or at work?</p><div class="opts" data-k="home"><button data-v="1" class="on">Yes</button><button data-v="0">No</button></div></div>
+      <div class="rq"><p>How often do you make long trips (300 km or more)?</p><div class="opts" data-k="trips"><button data-v="0" class="on">Rarely</button><button data-v="1">Monthly</button><button data-v="2">Weekly</button></div></div>
+      <div class="rq"><p>Is there a hydrogen fuelling station near you?</p><div class="opts" data-k="h2"><button data-v="0" class="on">No</button><button data-v="1">Yes</button></div></div>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <h2>6. Quick quiz</h2>
+  <div class="card" id="quizBox" style="margin-top:14px"></div>
+  <p id="qscore" style="margin-top:10px;font-weight:600"></p>
+</section>
+
+</main>
+
+<footer>Interactive EV learning page · History dates are widely cited milestones · Built with HTML, CSS &amp; JavaScript</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ======================= DEFINITION ======================= */
+const FLIPS = [
+  ['🔋','Energy storage','<b>Battery or fuel cell</b>Stores (battery) or produces (fuel cell) the electricity. Usually lithium-ion, measured in kWh.'],
+  ['⚙️','Electric motor','<b>Electric motor</b>Turns electricity into rotation using magnetism. About 90% efficient, with instant torque from standstill.'],
+  ['🎛️','Power electronics','<b>Inverter &amp; controller</b>Converts the battery\'s DC to AC for the motor and controls speed. Also handles regenerative braking.'],
+  ['🔌','Charging system','<b>Charge port &amp; on-board charger</b>Lets plug-in EVs refill from the grid, using AC (slow) or DC (fast) chargers.']
+];
+$('flips').innerHTML = FLIPS.map(f=>`<div class="flip" tabindex="0"><div class="flip-in"><div class="face front"><div class="ico">${f[0]}</div><h3>${f[1]}</h3><div class="hint">tap to flip</div></div><div class="face back">${f[2]}</div></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>{
+  f.addEventListener('click',()=>f.classList.toggle('open'));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('open');}});
+});
+
+const GAME = [
+  ['🛺','Battery e-rickshaw','yes','Yes. It runs only on a battery and motor, so it is a battery EV (BEV).'],
+  ['🛵','Electric scooter (e.g. Ather, Ola, TVS iQube)','yes','Yes. It is a two-wheeler BEV that charges from a plug.'],
+  ['🚗','Petrol hatchback','no','No. Only the petrol engine drives the wheels. It is an internal combustion engine (ICE) vehicle.'],
+  ['🚙','Toyota Prius (strong hybrid)','yes','Yes. It is a hybrid electric vehicle (HEV). Its motor can drive the car alone at low speeds, but all its energy ultimately comes from petrol.'],
+  ['🚘','Car with a 12 V / 48 V "smart hybrid" system','partly','Partly. In a mild hybrid the motor only assists the engine and cannot drive the car on its own.'],
+  ['🚌','Hydrogen fuel-cell bus','yes','Yes. A fuel cell turns hydrogen into electricity that drives a motor (FCEV). It emits only water.'],
+  ['🚆','Metro train','yes','Yes. Electric motors drive it, with power supplied continuously from overhead wires or a third rail instead of a large battery.']
+];
+let gScore=0,gDone=0;
+$('game').innerHTML = GAME.map((g,i)=>`<div class="gitem" id="g${i}"><div class="e">${g[0]}</div><div>${g[1]}</div><div class="opts"><button data-i="${i}" data-v="yes">EV</button><button data-i="${i}" data-v="partly">Partly</button><button data-i="${i}" data-v="no">Not an EV</button></div><div class="fb">${g[3]}</div></div>`).join('');
+$('game').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const i=+b.dataset.i, row=$('g'+i); if(row.classList.contains('done')) return;
+  row.classList.add('done'); gDone++;
+  const ok=b.dataset.v===GAME[i][2]; if(ok) gScore++;
+  row.querySelectorAll('button').forEach(x=>{ if(x.dataset.v===GAME[i][2]) x.classList.add('right'); });
+  if(!ok) b.classList.add('wrong');
+  $('gscore').textContent = `Score: ${gScore} / ${gDone}` + (gDone===GAME.length ? (gScore===GAME.length?' — perfect! ⚡':' — read the explanations to learn more.') : '');
+});
+
+/* ======================= EVOLUTION ======================= */
+const ERAS = {
+  birth:  {n:'Birth (1830s–1890s)',    c:'#94a3b8'},
+  golden: {n:'Golden age (1890s–1910s)', c:'#f59e0b'},
+  decline:{n:'Decline (1910s–1960s)',  c:'#64748b'},
+  revival:{n:'Revival (1970s–2000s)',  c:'#38bdf8'},
+  modern: {n:'Modern era (2008–today)',c:'#2ee6a6'},
+  future: {n:'The future',             c:'#a78bfa'}
+};
+const EVENTS = [
+  ['1832','birth','🛠️','First crude electric carriage','Robert Anderson in Scotland builds one of the first electric carriages, powered by non-rechargeable batteries.','At about the same time, inventors in Hungary, the Netherlands and the US were also experimenting with small electric motors and model vehicles.'],
+  ['1859','birth','🔋','Rechargeable battery invented','French physicist Gaston Planté invents the lead-acid battery, the first battery that can be recharged.','Rechargeable batteries made practical electric vehicles possible. Lead-acid batteries are still used today as the 12 V battery in most cars.'],
+  ['1881','birth','🚲','Electric tricycle in Paris','Gustave Trouvé demonstrates an electric tricycle on the streets of Paris.','This is among the first electric vehicles shown carrying a person on public roads.'],
+  ['1890','golden','🐴','First successful US electric car','William Morrison of Des Moines, Iowa builds a six-passenger electric carriage reaching about 23 km/h.','It sparked American interest in electric cars, and electric taxis soon appeared in New York.'],
+  ['1899','golden','🏁','First car past 100 km/h','"La Jamais Contente", an electric car driven by Camille Jenatzy, becomes the first road vehicle to exceed 100 km/h (105.9 km/h).','An electric car held the land speed record before any petrol car did.'],
+  ['1900','golden','👑','EVs at their peak','Around a third of cars on US roads are electric. Ferdinand Porsche shows the Lohner-Porsche with electric motors in the wheel hubs, and later builds a petrol-electric hybrid.','EVs were quiet, clean and easy to start. Early petrol cars were noisy, smelly and needed a hand crank.'],
+  ['1908','decline','🏭','Ford Model T','Mass production makes the petrol Model T far cheaper than electric cars.','Price became the deciding factor, and EVs could not compete with an assembly-line petrol car.'],
+  ['1912','decline','🔑','Electric starter kills the crank','Charles Kettering\'s electric starter (first on Cadillac) removes the dangerous hand crank from petrol cars.','Cheap oil, better roads that encouraged long trips, and the electric starter together pushed EVs out of the market by the 1930s.'],
+  ['1971','revival','🌕','Electric car on the Moon','The battery-powered Lunar Roving Vehicle is driven on the Moon during Apollo 15.','It showed that electric drive suits places where combustion engines cannot work.'],
+  ['1973','revival','⛽','Oil crisis','The oil embargo causes fuel shortages and price shocks, reviving interest in alternatives to petrol.','Governments began funding EV research, but the batteries of the time still limited range.'],
+  ['1990','revival','📜','California\'s zero-emission mandate','California\'s air regulator requires carmakers to sell zero-emission vehicles.','The rule pushed major carmakers to develop modern EVs.'],
+  ['1996','revival','🚗','GM EV1','General Motors leases the EV1, the first modern mass-produced EV from a major carmaker.','Most were later taken back and crushed, which made the EV1 famous in EV history.'],
+  ['1997','revival','🍃','Toyota Prius','The first mass-produced hybrid car goes on sale in Japan.','Hybrids made electric drive familiar to millions of drivers. Today Toyota has sold tens of millions of hybrids.'],
+  ['2001','revival','🇮🇳','REVA in India','Bengaluru-based REVA launches its small two-door electric city car.','It was one of the world\'s best-selling EVs before modern lithium-ion EVs arrived. Mahindra later bought the company.'],
+  ['2008','modern','⚡','Tesla Roadster','The first highway-legal production EV to use lithium-ion cells, with a range of over 300 km.','It proved EVs could be fast and desirable, not just practical.'],
+  ['2010','modern','🌍','Nissan Leaf &amp; Chevrolet Volt','The Leaf becomes the first affordable, mass-market BEV. The Volt popularises plug-in hybrid / range-extender drive.','The Leaf went on to become one of the best-selling EVs of the 2010s.'],
+  ['2012','modern','🚀','Tesla Model S','A long-range luxury saloon with over-the-air updates and its own fast-charging network.','It changed how carmakers thought about EVs, software and charging.'],
+  ['2014','modern','💧','Toyota Mirai','One of the first mass-produced hydrogen fuel-cell cars goes on sale.','FCEVs refuel in minutes, but hydrogen stations are still rare.'],
+  ['2015','modern','🏛️','India\'s FAME scheme','India launches FAME (Faster Adoption and Manufacturing of Electric Vehicles) to subsidise EVs, followed by FAME II in 2019.','Incentives helped India\'s electric two-wheeler, three-wheeler and bus markets grow quickly.'],
+  ['2020','modern','🇮🇳','Tata Nexon EV','An affordable electric SUV launches in India and becomes the country\'s best-selling electric car for several years.','It showed that EVs could work for the mass market in India.'],
+  ['2024','modern','📈','Over 17 million EVs sold','More than 17 million electric cars (BEV + PHEV) are sold worldwide in a year, over one in five new cars, according to the International Energy Agency.','China accounts for the majority of global EV sales.'],
+  ['Next','future','🔮','What comes next','Solid-state batteries, faster charging, vehicle-to-grid (cars powering homes and the grid), wireless charging, and battery recycling.','The aim is cheaper, longer-lasting and fully recyclable EVs powered by clean electricity.']
+];
+let cur=0, activeEra='all', playing=null;
+$('eras').innerHTML = `<button data-e="all" class="on">All eras</button>` + Object.entries(ERAS).map(([k,v])=>`<button data-e="${k}" style="border-color:${v.c}66">${v.n}</button>`).join('');
+$('tl').innerHTML = EVENTS.map((e,i)=>`<div class="ev" data-i="${i}" style="--c:${ERAS[e[1]].c}"><div class="yr">${e[0]}</div><div class="dot"></div><div class="lbl">${e[3]}</div></div>`).join('');
+const evEls=[...document.querySelectorAll('.ev')];
+function visible(){ return EVENTS.map((e,i)=>i).filter(i=>activeEra==='all'||EVENTS[i][1]===activeEra); }
+function showEvent(i, scroll=true){
+  cur=i; const e=EVENTS[i], era=ERAS[e[1]];
+  evEls.forEach((el,j)=>el.classList.toggle('sel',j===i));
+  $('detail').innerHTML = `<div class="big">${e[2]}</div><div><span class="era" style="color:${era.c};border-color:${era.c}">${era.n}</span><div class="yr2">${e[0]==='Next'?'Coming next':e[0]}</div><h3>${e[3]}</h3><p>${e[4]}</p><p class="why">💡 ${e[5]}</p></div>`;
+  const v=visible(), pos=v.indexOf(i);
+  $('prog').style.width = ((pos+1)/v.length*100)+'%';
+  $('count').textContent = `${pos+1} of ${v.length}`;
+  if(scroll){ const w=$('tlwrap'), el=evEls[i]; w.scrollTo({left: el.offsetLeft - w.clientWidth/2 + el.offsetWidth/2, behavior:'smooth'}); }
+}
+$('tl').addEventListener('click',e=>{const el=e.target.closest('.ev'); if(el && !el.classList.contains('dim')){stopPlay(); showEvent(+el.dataset.i);}});
+$('eras').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  activeEra=b.dataset.e;
+  document.querySelectorAll('#eras button').forEach(x=>x.classList.toggle('on',x===b));
+  evEls.forEach((el,j)=>el.classList.toggle('dim', !(activeEra==='all'||EVENTS[j][1]===activeEra)));
+  showEvent(visible()[0]);
+});
+function move(d){ const v=visible(); let p=v.indexOf(cur)+d; if(p<0) p=v.length-1; if(p>=v.length) p=0; showEvent(v[p]); }
+$('prev').onclick=()=>{stopPlay();move(-1);};
+$('next').onclick=()=>{stopPlay();move(1);};
+function stopPlay(){ if(playing){clearInterval(playing);playing=null;$('play').textContent='▶ Play';$('play').classList.remove('on');} }
+$('play').onclick=()=>{
+  if(playing){stopPlay();return;}
+  $('play').textContent='⏸ Pause'; $('play').classList.add('on');
+  playing=setInterval(()=>{ const v=visible(); if(v.indexOf(cur)===v.length-1){stopPlay();return;} move(1); },3200);
+};
+addEventListener('keydown',e=>{
+  const r=$('evolution').getBoundingClientRect(); if(r.top>innerHeight||r.bottom<0) return;
+  if(e.key==='ArrowRight'){stopPlay();move(1);} if(e.key==='ArrowLeft'){stopPlay();move(-1);}
+});
+showEvent(0,false);
+
+const WAVES=[
+  ['Invention','1830s–1890s','#94a3b8','Motors and rechargeable batteries are invented, and early experimental carriages appear.'],
+  ['Golden age','1890s–1910s','#f59e0b','EVs are popular city cars and set speed records.'],
+  ['Decline','1910s–1960s','#64748b','Cheap oil, the Model T and the electric starter make petrol cars dominant.'],
+  ['Revival','1970s–2000s','#38bdf8','Oil shocks, pollution rules and hybrids bring electric drive back.'],
+  ['Mainstream','2008–today','#2ee6a6','Lithium-ion batteries, Tesla, government incentives and falling costs make EVs mass-market.']
+];
+$('waves').innerHTML = WAVES.map(w=>`<div style="border-color:${w[2]}"><b>${w[0]}</b><span class="muted">${w[1]}</span><p style="margin-top:4px">${w[3]}</p></div>`).join('');
+
+/* ======================= TYPES ======================= */
+// diagram nodes: x,y centre
+const NODES = {
+  plug:    {x:80, y:55,  t:'🔌 Charge plug', s:'grid electricity'},
+  fuel:    {x:80, y:180, t:'⛽ Fuel tank',   s:'petrol / diesel'},
+  h2:      {x:80, y:300, t:'💧 H₂ tank',     s:'hydrogen gas'},
+  battery: {x:290,y:55,  t:'🔋 Battery',     s:''},
+  engine:  {x:290,y:180, t:'🔥 Engine',      s:''},
+  fc:      {x:290,y:300, t:'⚗️ Fuel cell',   s:'H₂ + O₂ → power + water'},
+  motor:   {x:500,y:115, t:'⚙️ Motor',       s:''},
+  wheels:  {x:680,y:180, t:'🛞 Wheels',      s:''}
+};
+const COL = {elec:'#2ee6a6', fuel:'#fb923c', h2:'#a78bfa', grid:'#38bdf8', regen:'#22c55e'};
+// all possible edges: id: [from,to,color]
+const EDGES = {
+  plug_bat:  ['plug','battery','grid'],
+  fuel_eng:  ['fuel','engine','fuel'],
+  h2_fc:     ['h2','fc','h2'],
+  bat_mot:   ['battery','motor','elec'],
+  mot_whl:   ['motor','wheels','elec'],
+  eng_whl:   ['engine','wheels','fuel'],
+  eng_bat:   ['engine','battery','fuel'],
+  mot_eng:   ['motor','engine','elec'],
+  fc_mot:    ['fc','motor','h2'],
+  fc_bat:    ['fc','battery','h2']
+};
+
+const TYPES = {
+  MHEV:{name:'Mild Hybrid',full:'Mild Hybrid Electric Vehicle',e:0.15,plug:false,elecOnly:false,tail:true,
+    nodes:['fuel','engine','battery','motor','wheels'], batt:'small 48 V battery',motor:'starter-generator',eng:'main power source',
+    rangeE:'0 km',ex:'Maruti Suzuki models with SHVS, Kia Seltos/Sonet iMT variants, many European 48 V cars',
+    desc:'The petrol engine does all the driving. A small belt-driven motor-generator helps it when pulling away, enables smooth engine stop-start in traffic, and recovers a little braking energy.',
+    pros:['Cheapest way to electrify','Better fuel economy (about 5–10%)','No change in how you drive or refuel'],
+    cons:['Cannot drive on electricity alone','Small fuel savings','Still fully dependent on petrol'],
+    scen:{
+      start:{t:'Pulling away: the motor gives the engine a quick boost, so it uses less fuel.',e:['fuel_eng','eng_whl','bat_mot','mot_eng']},
+      cruise:{t:'Cruising: only the engine drives the wheels.',e:['fuel_eng','eng_whl']},
+      brake:{t:'Braking: the motor-generator recovers a little energy into the 48 V battery.',e:['mot_eng','bat_mot'],rev:['mot_eng','bat_mot']},
+      stop:{t:'Stopped at a signal: the engine switches off, and the battery keeps the lights and A/C running.',e:[]}
+    }},
+  HEV:{name:'Hybrid (HEV)',full:'Hybrid Electric Vehicle (strong / full hybrid)',e:0.35,plug:false,elecOnly:true,tail:true,
+    nodes:['fuel','engine','battery','motor','wheels'], batt:'1–2 kWh battery',motor:'drives at low speed',eng:'main energy source',
+    rangeE:'1–3 km',ex:'Toyota Prius, Toyota Innova Hycross / Urban Cruiser Hyryder, Maruti Grand Vitara strong hybrid, Honda City e:HEV',
+    desc:'It has both a petrol engine and an electric motor, and either one or both can drive the wheels. The battery is charged only by the engine and by regenerative braking, so you never plug it in.',
+    pros:['30–50% better fuel economy in city driving','No charging needed','No range anxiety'],
+    cons:['All energy still comes from petrol','Very short electric-only range','More complex than a petrol car'],
+    scen:{
+      start:{t:'Slow city driving: the car moves silently on electric power alone.',e:['bat_mot','mot_whl']},
+      cruise:{t:'Highway: the engine drives the wheels and also charges the battery.',e:['fuel_eng','eng_whl','eng_bat']},
+      accel:{t:'Hard acceleration: the engine and motor push together for maximum power.',e:['fuel_eng','eng_whl','bat_mot','mot_whl']},
+      brake:{t:'Braking: the motor becomes a generator and recharges the battery.',e:['mot_whl','bat_mot'],rev:['mot_whl','bat_mot']}
+    }},
+  PHEV:{name:'Plug-in Hybrid',full:'Plug-in Hybrid Electric Vehicle',e:0.6,plug:true,elecOnly:true,tail:true,
+    nodes:['plug','fuel','engine','battery','motor','wheels'], batt:'10–25 kWh battery',motor:'drives the car in EV mode',eng:'back-up / long trips',
+    rangeE:'40–100 km',ex:'Mitsubishi Outlander PHEV, BYD Song / Seal U DM-i, Volvo XC60 Recharge, Toyota Prius Plug-in',
+    desc:'A hybrid with a much larger battery that you charge from a plug. Daily trips can be fully electric, and the petrol engine takes over for long journeys.',
+    pros:['Electric for daily driving','Petrol back-up for long trips','Lower running costs if charged often'],
+    cons:['Two powertrains: heavy and costly','Low efficiency if never charged','Smaller electric range than a BEV'],
+    scen:{
+      charge:{t:'Plugged in at home: the battery fills from the grid.',e:['plug_bat']},
+      start:{t:'Daily commute in EV mode: the battery powers the motor, and no petrol is used.',e:['bat_mot','mot_whl']},
+      cruise:{t:'Long trip with an empty battery: it drives like a normal hybrid, using the engine.',e:['fuel_eng','eng_whl']},
+      brake:{t:'Braking: regenerative braking recharges the battery.',e:['mot_whl','bat_mot'],rev:['mot_whl','bat_mot']}
+    }},
+  EREV:{name:'Range Extender',full:'Extended-Range Electric Vehicle (EREV / series hybrid)',e:0.8,plug:true,elecOnly:true,tail:true,
+    nodes:['plug','fuel','engine','battery','motor','wheels'], batt:'20–40 kWh battery',motor:'always drives the wheels',eng:'generator only',
+    rangeE:'60–200+ km',ex:'BMW i3 REx, Mazda MX-30 R-EV, Nissan e-Power (non-plug-in series hybrid), Li Auto models',
+    desc:'The wheels are always driven by the electric motor. A small petrol engine never drives the wheels: it only runs a generator to recharge the battery when it gets low.',
+    pros:['Always feels like an EV to drive','Little range anxiety','Engine can run at its most efficient speed'],
+    cons:['Still carries an engine and fuel tank','Less efficient on the highway when using the engine','Fewer models available'],
+    scen:{
+      charge:{t:'Plugged in: the battery charges from the grid.',e:['plug_bat']},
+      start:{t:'Normal driving: battery → motor → wheels, just like a BEV.',e:['bat_mot','mot_whl']},
+      cruise:{t:'Battery low: the engine starts and generates electricity. The motor still drives the wheels.',e:['fuel_eng','eng_bat','bat_mot','mot_whl']},
+      brake:{t:'Braking: regenerative braking recharges the battery.',e:['mot_whl','bat_mot'],rev:['mot_whl','bat_mot']}
+    }},
+  BEV:{name:'Battery EV',full:'Battery Electric Vehicle (pure / full EV)',e:1,plug:true,elecOnly:true,tail:false,
+    nodes:['plug','battery','motor','wheels'], batt:'30–100 kWh battery',motor:'only source of power',eng:'',
+    rangeE:'250–600 km',ex:'Tata Nexon EV / Punch EV, MG ZS EV / Windsor, Mahindra BE 6 / XEV 9e, Hyundai Creta Electric, Tesla Model 3/Y, Ather / Ola scooters',
+    desc:'Runs only on electricity stored in a large battery, charged from the grid. It has no engine, no fuel tank, no exhaust and no gearbox.',
+    pros:['Zero tailpipe emissions','Lowest running and maintenance cost','Quiet, smooth, instant torque'],
+    cons:['Higher purchase price','Needs charging access','Charging takes longer than refuelling'],
+    scen:{
+      charge:{t:'Charging: AC home charging or DC fast charging fills the battery.',e:['plug_bat']},
+      start:{t:'Driving: the battery powers the motor, which drives the wheels through a single gear.',e:['bat_mot','mot_whl']},
+      brake:{t:'Braking: the motor works as a generator. Energy flows back into the battery.',e:['mot_whl','bat_mot'],rev:['mot_whl','bat_mot']}
+    }},
+  FCEV:{name:'Fuel Cell EV',full:'Fuel Cell Electric Vehicle (hydrogen)',e:1,plug:false,elecOnly:true,tail:false,
+    nodes:['h2','fc','battery','motor','wheels'], batt:'small buffer battery',motor:'only source of drive',eng:'',
+    rangeE:'500–650 km',ex:'Toyota Mirai, Hyundai Nexo, hydrogen buses and trucks',
+    desc:'It makes its own electricity on board. A fuel cell combines hydrogen from the tank with oxygen from the air, producing electricity for the motor and only water vapour from the exhaust.',
+    pros:['Refuels in about 5 minutes','Long range','Only water from the exhaust'],
+    cons:['Very few hydrogen stations','Expensive vehicles and fuel','Most hydrogen today is made from natural gas'],
+    scen:{
+      start:{t:'Driving: H₂ → fuel cell → electricity → motor → wheels.',e:['h2_fc','fc_mot','mot_whl']},
+      accel:{t:'Hard acceleration: the small battery adds a boost alongside the fuel cell.',e:['h2_fc','fc_mot','bat_mot','mot_whl']},
+      brake:{t:'Braking: regenerative braking charges the buffer battery.',e:['mot_whl','bat_mot'],rev:['mot_whl','bat_mot']},
+      cruise:{t:'Light load: spare fuel-cell power tops up the battery.',e:['h2_fc','fc_mot','fc_bat','mot_whl']}
+    }}
+};
+const ORDER=['MHEV','HEV','PHEV','EREV','BEV','FCEV'];
+const SCEN_LABEL={charge:'🔌 Charging',start:'🚦 Starting / city',cruise:'🛣️ Cruising',accel:'🚀 Hard acceleration',brake:'🛑 Braking',stop:'⏸ Stopped'};
+
+// build SVG
+function buildSvg(){
+  const svg=$('dsvg'); let h='';
+  for(const [id,[a,b]] of Object.entries(EDGES)){
+    const A=NODES[a],B=NODES[b], d=`M${A.x} ${A.y} L${B.x} ${B.y}`;
+    h+=`<path class="edbase" id="b_${id}" d="${d}"/>`;
+  }
+  for(const [id,[a,b,c]] of Object.entries(EDGES)){
+    const A=NODES[a],B=NODES[b];
+    h+=`<path class="ed" id="e_${id}" d="M${A.x} ${A.y} L${B.x} ${B.y}" stroke="${COL[c]}" style="opacity:0"/>`;
+  }
+  for(const [id,n] of Object.entries(NODES)){
+    h+=`<g class="nd" id="n_${id}"><rect x="${n.x-72}" y="${n.y-30}" width="144" height="60" rx="12"/><text x="${n.x}" y="${n.y-2}">${n.t}</text><text class="s" x="${n.x}" y="${n.y+16}" id="s_${id}">${n.s}</text></g>`;
+  }
+  svg.innerHTML=h;
+}
+buildSvg();
+
+let curType='BEV', active=[], reversed=[], offs={};
+function selectType(k){
+  curType=k; const T=TYPES[k];
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+  document.querySelectorAll('#marks span').forEach(s=>s.classList.toggle('on',s.dataset.t===k));
+  const idx=ORDER.indexOf(k); $('ptr').style.left=`calc(${(Math.min(idx+1,5)+0.5)/6*100}% - 2px)`;
+  // nodes
+  for(const id in NODES) $('n_'+id).classList.toggle('off', !T.nodes.includes(id));
+  $('s_battery').textContent=T.batt; $('s_motor').textContent=T.motor; $('s_engine').textContent=T.eng;
+  // possible edges -> base visibility
+  const possible=new Set(Object.values(T.scen).flatMap(s=>s.e));
+  for(const id in EDGES) $('b_'+id).style.opacity = possible.has(id)?1:0;
+  // scenario buttons
+  $('scen').innerHTML=Object.keys(T.scen).map(s=>`<button data-s="${s}">${SCEN_LABEL[s]}</button>`).join('');
+  setScen(Object.keys(T.scen).includes('start')?'start':Object.keys(T.scen)[0]);
+  // info panel
+  const tag=(c,t)=>`<span class="tag ${c?'y':'n'}">${c?'✔':'✖'} ${t}</span>`;
+  $('tinfo').innerHTML=`<h3>${T.name}</h3><div class="full">${T.full}</div><p>${T.desc}</p>
+    <div class="tags">${tag(T.plug,'Plug-in charging')}${tag(T.elecOnly,'Can drive on electricity alone')}${tag(!T.tail,'Zero tailpipe emissions')}${tag(T.nodes.includes('engine'),'Has an engine')}</div>
+    <div class="meter"><div class="row"><span>Level of electrification</span><b>${Math.round(T.e*100)}%</b></div><div class="bar"><i style="width:${T.e*100}%"></i></div></div>
+    <p><b>Electric-only range:</b> ${T.rangeE}</p>
+    <p style="margin-top:6px"><b>Examples:</b> <span class="muted">${T.ex}</span></p>
+    <div class="pc"><div class="p"><h4>👍 Advantages</h4><ul>${T.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="c"><h4>👎 Limitations</h4><ul>${T.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+  document.querySelectorAll('#tbl tbody tr').forEach(r=>r.classList.toggle('hl',r.dataset.t===k));
+}
+function setScen(s){
+  const sc=TYPES[curType].scen[s];
+  document.querySelectorAll('#scen button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  active=sc.e; reversed=sc.rev||[];
+  for(const id in EDGES){
+    const el=$('e_'+id); el.style.opacity = active.includes(id)?1:0;
+    el.setAttribute('stroke', reversed.includes(id)?COL.regen:COL[EDGES[id][2]]);
+  }
+  $('scentext').textContent=sc.t;
+}
+$('scen').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setScen(b.dataset.s);});
+$('tabs').innerHTML=ORDER.map(k=>`<button data-t="${k}"><b>${k}</b><span>${TYPES[k].name}</span></button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) selectType(b.dataset.t);});
+$('marks').innerHTML=['ICE','MHEV','HEV','PHEV','EREV','BEV / FCEV'].map(m=>`<span data-t="${m==='BEV / FCEV'?'BEV':m}">${m}</span>`).join('');
+$('marks').addEventListener('click',e=>{const s=e.target.closest('span'); if(!s) return; if(s.dataset.t==='ICE'){ $('scentext').textContent='ICE = Internal Combustion Engine: a conventional petrol or diesel car with no electric drive. It is the starting point of the scale.'; return;} selectType(s.dataset.t);});
+
+// animate flow
+function animate(){
+  for(const id of active){ offs[id]=(offs[id]||0) + (reversed.includes(id)?1:-1)*1.2; $('e_'+id).style.strokeDashoffset=offs[id]; }
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+
+/* ======================= COMPARE TABLE ======================= */
+const COLS=[
+  ['Type',k=>`<b>${k}</b> <span class="muted">${TYPES[k].name}</span>`,k=>ORDER.indexOf(k)],
+  ['Electrification',k=>Math.round(TYPES[k].e*100)+'%',k=>TYPES[k].e],
+  ['Plug in?',k=>TYPES[k].plug?'<span class="y">Yes</span>':'<span class="n">No</span>',k=>+TYPES[k].plug],
+  ['Electric-only drive',k=>TYPES[k].elecOnly?'<span class="y">Yes</span>':'<span class="n">No</span>',k=>+TYPES[k].elecOnly],
+  ['Electric range',k=>TYPES[k].rangeE,k=>parseInt(TYPES[k].rangeE)||0],
+  ['Energy source',k=>({MHEV:'Petrol',HEV:'Petrol',PHEV:'Grid + petrol',EREV:'Grid + petrol',BEV:'Grid electricity',FCEV:'Hydrogen'})[k],k=>ORDER.indexOf(k)],
+  ['Tailpipe emissions',k=>TYPES[k].tail?'<span class="n">Yes</span>':'<span class="y">None</span>',k=>+!TYPES[k].tail],
+  ['Refuel / recharge',k=>({MHEV:'Petrol pump',HEV:'Petrol pump',PHEV:'Plug + pump',EREV:'Plug + pump',BEV:'Home / fast charger',FCEV:'H₂ station (~5 min)'})[k],k=>ORDER.indexOf(k)]
+];
+let sortCol=0, sortDir=1;
+function renderTable(){
+  const rows=[...ORDER].sort((a,b)=>(COLS[sortCol][2](a)-COLS[sortCol][2](b))*sortDir);
+  $('tbl').innerHTML=`<thead><tr>${COLS.map((c,i)=>`<th data-c="${i}">${c[0]}${i===sortCol?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(k=>`<tr data-t="${k}" style="cursor:pointer" class="${k===curType?'hl':''}">${COLS.map(c=>`<td>${c[1](k)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+$('tbl').addEventListener('click',e=>{
+  const th=e.target.closest('th'); if(th){const c=+th.dataset.c; sortDir = c===sortCol?-sortDir:1; sortCol=c; renderTable(); return;}
+  const tr=e.target.closest('tr[data-t]'); if(tr){selectType(tr.dataset.t); $('types').scrollIntoView({behavior:'smooth'});}
+});
+renderTable();
+selectType('BEV');
+
+/* ======================= RECOMMENDER ======================= */
+const R={home:1,trips:0,h2:0};
+document.querySelectorAll('.rq .opts').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  R[g.dataset.k]=+b.dataset.v; recommend();
+}));
+$('km').addEventListener('input',recommend);
+function recommend(){
+  const km=+$('km').value; $('kmv').textContent=km+' km';
+  let pick, alt, why;
+  if(R.h2 && !R.home){ pick='FCEV'; alt='HEV'; why='You have hydrogen nearby but no home charging, so a fuel-cell EV can refuel quickly like a petrol car. Hydrogen networks are small, though, so check station reliability first.'; }
+  else if(R.home && R.trips<2){ pick='BEV'; alt='PHEV'; why=`With home or work charging, a battery EV covers your ${km} km days easily and costs the least to run. ${R.trips===1?'For monthly long trips, plan stops at DC fast chargers.':''}`; }
+  else if(R.home && R.trips===2){
+    if(km>120){ pick='BEV'; alt='EREV'; why='You drive a lot and can charge at home. A long-range BEV (400 km+) with fast-charging stops saves the most money. A range extender is the fallback if charging on your routes is sparse.'; }
+    else { pick='PHEV'; alt='EREV'; why='Your daily driving can be fully electric from home charging, while frequent long trips use petrol as a back-up, so there is no range anxiety.'; }
+  }
+  else if(!R.home){
+    if(km<=20){ pick='MHEV'; alt='HEV'; why='With short daily trips and no charging, a mild hybrid is the lowest-cost way to save some fuel. A strong hybrid saves more if your budget allows.'; }
+    else { pick='HEV'; alt='MHEV'; why='Without charging access, a strong hybrid gives the biggest fuel savings. It charges itself through the engine and braking, with no plugging in.'; }
+  }
+  const T=TYPES[pick];
+  $('result').innerHTML=`<div class="muted">Best fit for you</div><div class="t">${pick} — ${T.name}</div><p style="margin-top:8px">${why}</p><p style="margin-top:10px" class="muted">Also consider: <b style="color:var(--text)">${alt} — ${TYPES[alt].name}</b></p><button style="margin-top:12px" id="seeType">See how a ${pick} works ↑</button>`;
+  $('seeType').onclick=()=>{selectType(pick);$('types').scrollIntoView({behavior:'smooth'});};
+}
+recommend();
+
+/* ======================= QUIZ ======================= */
+const QUIZ=[
+  {q:'What makes a vehicle an "electric vehicle"?',o:['It has a touchscreen','An electric motor drives the wheels, fully or partly','It has a 12 V battery','It uses diesel'],a:1,e:'The defining part is the electric motor providing propulsion.'},
+  {q:'Which came first?',o:['Petrol car','Electric car','Both in 1950','Hydrogen car'],a:1,e:'Electric carriages existed in the 1830s, decades before Karl Benz\'s petrol car in 1886.'},
+  {q:'Which type can NEVER drive on electricity alone?',o:['BEV','PHEV','Mild hybrid (MHEV)','FCEV'],a:2,e:'In a mild hybrid the motor only assists the engine.'},
+  {q:'In an EREV, what does the petrol engine do?',o:['Drives the wheels directly','Only runs a generator to charge the battery','Nothing','Cools the battery'],a:1,e:'The motor always drives the wheels; the engine just generates electricity.'},
+  {q:'What comes out of a hydrogen FCEV\'s exhaust?',o:['CO₂','Smoke','Water vapour','Nothing at all'],a:2,e:'Hydrogen + oxygen → electricity + water.'},
+  {q:'What caused EVs to decline in the early 1900s?',o:['Electric starter, cheap oil and the mass-produced Model T','A ban on batteries','World War II','Lack of roads'],a:0,e:'Petrol cars became cheap, easy to start, and fuel was abundant.'}
+];
+let qs=0,qa=0;
+$('quizBox').innerHTML=QUIZ.map((x,i)=>`<div class="q"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb" id="qf${i}"></div></div>`).join('');
+$('quizBox').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const i=+b.dataset.q, box=b.parentElement; if(box.dataset.done) return; box.dataset.done=1; qa++;
+  const ok=+b.dataset.o===QUIZ[i].a; if(ok) qs++;
+  box.children[QUIZ[i].a].classList.add('right'); if(!ok) b.classList.add('wrong');
+  $('qf'+i).textContent=(ok?'✅ Correct — ':'❌ Not quite — ')+QUIZ[i].e;
+  $('qscore').textContent= qa===QUIZ.length?`Final score: ${qs} / ${QUIZ.length}${qs===QUIZ.length?' — EV expert! ⚡':''}`:`Score so far: ${qs} / ${qa}`;
+});
+
+/* nav highlight */
+const secs=[...document.querySelectorAll('main section')];
+addEventListener('scroll',()=>{
+  let id=secs[0].id; for(const s of secs){ if(s.getBoundingClientRect().top<120) id=s.id; }
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+id));
+},{passive:true});
+</script>
+</body>
+</html>
